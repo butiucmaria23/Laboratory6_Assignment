@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Canvas Image Processing Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Canvas Image Processing Lab</h1>
+    <p>Convolution filters + advanced tools (RGB, strength, split view, custom kernels, histogram, pipeline, export)</p>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <h2>Input</h2>
+      <div class="row">
+        <input id="fileInput" type="file" accept="image/*" />
+        <button id="loadSampleBtn" type="button">Load sample</button>
+      </div>
+
+      <div class="canvasWrap">
+        <canvas id="originalCanvas"></canvas>
+        <div class="hint">Original</div>
+      </div>
+
+      <div class="histWrap">
+        <div>
+          <h3>Histogram (Original)</h3>
+          <canvas id="histOriginal"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Output</h2>
+
+      <div class="row">
+        <label class="inline">
+          Strength:
+          <input id="strength" type="range" min="0" max="100" value="100" />
+          <span id="strengthVal">100%</span>
+        </label>
+
+        <label class="inline">
+          <input id="preserveAlpha" type="checkbox" checked />
+          Preserve alpha
+        </label>
+
+        <label class="inline">
+          <input id="splitToggle" type="checkbox" checked />
+          Split compare
+        </label>
+      </div>
+
+      <div id="splitContainer" class="splitContainer">
+        <canvas id="targetCanvas"></canvas>
+        <div id="splitHandle" class="splitHandle" title="Drag"></div>
+      </div>
+
+      <div class="histWrap">
+        <div>
+          <h3>Histogram (Processed)</h3>
+          <canvas id="histProcessed"></canvas>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="exportPngBtn" type="button">Download PNG</button>
+        <button id="exportJpgBtn" type="button">Download JPEG</button>
+      </div>
+    </section>
+
+    <section class="panel wide">
+      <h2>Filters & Pipeline</h2>
+
+      <div class="row">
+        <label class="inline">
+          Preset filter:
+          <select id="presetSelect"></select>
+        </label>
+
+        <label class="inline">
+          Mode:
+          <select id="modeSelect">
+            <option value="convolution">Convolution</option>
+            <option value="invert">Invert</option>
+            <option value="threshold">Threshold</option>
+            <option value="sepia">Sepia</option>
+            <option value="posterize">Posterize</option>
+          </select>
+        </label>
+
+        <label class="inline" id="thresholdWrap">
+          Threshold:
+          <input id="threshold" type="range" min="0" max="255" value="128" />
+          <span id="thresholdVal">128</span>
+        </label>
+
+        <label class="inline" id="posterizeWrap">
+          Levels:
+          <input id="posterize" type="range" min="2" max="16" value="6" />
+          <span id="posterizeVal">6</span>
+        </label>
+
+        <button id="addToPipelineBtn" type="button">Add to pipeline</button>
+        <button id="clearPipelineBtn" type="button" class="danger">Clear pipeline</button>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipelineHeader">
+          <strong>Pipeline (applied in order)</strong>
+          <span class="muted">Drag with ↑ ↓</span>
+        </div>
+        <ul id="pipelineList" class="pipelineList"></ul>
+      </div>
+
+      <hr />
+
+      <h2>Custom Kernel Editor</h2>
+      <div class="row">
+        <label class="inline">
+          Kernel size:
+          <select id="kernelSize">
+            <option value="3">3×3</option>
+            <option value="5">5×5</option>
+          </select>
+        </label>
+        <button id="applyCustomKernelBtn" type="button">Apply custom kernel (preview)</button>
+        <button id="saveCustomAsPresetBtn" type="button">Save as preset</button>
+      </div>
+
+      <div id="kernelGrid" class="kernelGrid"></div>
+
+      <p class="muted">
+        Tips: For blur kernels, values usually sum to 1. For edge kernels, sum can be 0.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <small>Vanilla JS + Canvas API. No external libs.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
